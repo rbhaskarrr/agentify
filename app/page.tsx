@@ -1,71 +1,36 @@
 'use client'
 import { useState } from 'react'
+import BuyButton from './components/BuyButton'
 
-const GUMROAD_URL = 'https://agentifyy.gumroad.com/l/mikgcm'
+import { AGENTS } from './agents-data'
 
-const AGENTS = [
-  {
-    icon: '✦',
-    name: 'Community Publisher',
-    status: 'live',
-    price: '$5',
-    tagline: 'Write, translate & publish articles in 8 languages — directly inside your community.',
-    features: ['AI article generation from topic or URL', '8-language translation (free, no API key)', 'Draft or publish with one click'],
-    color: 'border-purple-500',
-    iconBg: 'bg-purple-100 text-purple-700',
-  },
-  {
-    icon: '📋',
-    name: 'Release Notes Publisher',
-    status: 'soon',
-    price: '$5',
-    tagline: 'Auto-converts your product changelogs into polished community announcements.',
-    features: ['Connects to GitHub, Jira, or Notion', 'Formats for community tone automatically', 'Schedules posts on release day'],
-    color: 'border-slate-200',
-    iconBg: 'bg-slate-100 text-slate-600',
-  },
-  {
-    icon: '🎫',
-    name: 'Support Ticket Summariser',
-    status: 'soon',
-    price: '$5',
-    tagline: 'Turns your resolved support tickets into helpful knowledge base articles.',
-    features: ['Reads closed Zendesk / Salesforce tickets', 'Extracts solution + context automatically', 'Posts to the right community section'],
-    color: 'border-slate-200',
-    iconBg: 'bg-slate-100 text-slate-600',
-  },
-  {
-    icon: '📊',
-    name: 'Analytics Reporter',
-    status: 'soon',
-    price: '$5',
-    tagline: 'Weekly AI-generated digest of your community health metrics, posted automatically.',
-    features: ['Pulls views, replies, likes & search trends', 'Generates readable narrative summary', 'Auto-publishes every Monday morning'],
-    color: 'border-slate-200',
-    iconBg: 'bg-slate-100 text-slate-600',
-  },
-]
+const CP = AGENTS[0]
+const GUMROAD_URL = CP.gumroad
 
 const FAQS = [
   {
     q: 'Which community platform does Agentify work with?',
-    a: 'Agentify is built specifically for Gainsight Community (powered by inSided). If you are on another platform, reach out — we are evaluating Khoros and Higher Logic next.',
+    a: 'Gainsight Customer Communities (formerly inSided). The publishing agents use the official community API, so you need admin access to create API credentials. Analytics Reporter works from CSV exports, so it fits any platform.',
   },
   {
     q: 'Do I need to know how to code?',
-    a: 'No. Each agent installs as a widget via the Gainsight Community page builder — drag, drop, configure with your API credentials, and you are done in under 5 minutes.',
+    a: 'No. Each agent is a small app that runs on your Mac or Windows computer and opens in your browser. You install Node.js (free), fill in a settings file and double-click a start file. A setup checker tells you exactly what to fix. Setup takes about 15 minutes.',
   },
   {
-    q: 'How does the translation work? Are there extra costs?',
-    a: 'Translation uses the Google Translate API — it is completely free with no API key required and supports 8 languages: Spanish, French, German, Portuguese, Japanese, Korean and Chinese.',
+    q: 'Is it a widget inside Gainsight?',
+    a: 'No. It runs on your computer and posts to your community through the API, so your keys stay on your machine and nothing goes through Agentify.',
+  },
+  {
+    q: 'Are there extra costs?',
+    a: 'The AI parts use your own Claude (Anthropic) API key, billed by Anthropic, usually a few cents per run. Translating an 800-word article into all 7 extra languages costs about $0.30. Community Publisher can use DeepL instead.',
   },
   {
     q: 'Is this really a one-time payment?',
-    a: 'Yes. $5 per agent, once. No monthly subscription. No usage fees. Buy it once and use it forever — future updates are included.',
+    a: 'Yes. $5 per agent, once, with 12 months of updates. No subscription.',
   },
   {
-    q: 'Can I publish to multiple communities?',
-    a: 'Yes. Each connector points to one community, but you can install multiple connectors pointing to different community instances.',
+    q: 'Can I publish to more than one community?',
+    a: 'Yes, for communities run by you or your organisation. Point the settings file at the community you want to post to.',
   },
 ]
 
@@ -118,7 +83,7 @@ export default function Home() {
             </span>
           </h1>
           <p className="text-slate-300 text-lg md:text-xl mb-10 leading-relaxed max-w-2xl mx-auto">
-            Community Publisher installs inside Gainsight in under 5 minutes. Type a topic, generate a full article, translate to 8 languages, and publish — without leaving your platform. No code. No contract. No surprise bill.
+            Community Publisher posts one article to your Gainsight community in up to 8 languages. Write it once, preview every translation, and save drafts or publish live. It runs on your computer, so your keys stay with you.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto mb-8 justify-center">
@@ -134,7 +99,7 @@ export default function Home() {
           <div className="flex flex-wrap justify-center gap-4 text-slate-400 text-sm mb-12">
             <span>✓ One-time payment</span>
             <span>✓ Instant download</span>
-            <span>✓ Works inside Gainsight</span>
+            <span>✓ Works with Gainsight communities</span>
             <span>✓ 30-day guarantee</span>
           </div>
 
@@ -143,7 +108,7 @@ export default function Home() {
             {[
               { value: '$5', label: 'per agent' },
               { value: '8', label: 'languages' },
-              { value: '< 5 min', label: 'setup time' },
+              { value: '4', label: 'agents' },
             ].map(s => (
               <div key={s.label} className="bg-white/5 border border-white/10 rounded-xl p-4">
                 <div className="text-2xl font-bold text-white">{s.value}</div>
@@ -163,19 +128,19 @@ export default function Home() {
             </div>
             <h2 className="text-3xl md:text-4xl font-extrabold mb-4">Every agent is $5</h2>
             <p className="text-slate-500 text-lg max-w-xl mx-auto">
-              Each agent installs as a widget inside your Gainsight Community. One-time purchase, unlimited use.
+              Each agent runs on your computer and works with your Gainsight community. One-time purchase, unlimited use.
             </p>
           </div>
           <div className="grid md:grid-cols-2 gap-6">
             {AGENTS.map(agent => (
-              <div key={agent.name} className={`border-2 ${agent.color} rounded-2xl p-7 hover:shadow-lg transition-shadow`}>
+              <div key={agent.name} className={`border-2 ${agent.gumroad ? 'border-purple-500' : 'border-slate-200'} rounded-2xl p-7 hover:shadow-lg transition-shadow`}>
                 <div className="flex items-start justify-between mb-4">
-                  <div className={`w-12 h-12 rounded-xl ${agent.iconBg} flex items-center justify-center text-2xl font-bold`}>
+                  <div className={`w-12 h-12 rounded-xl ${agent.gumroad ? 'bg-purple-100 text-purple-700' : 'bg-slate-100 text-slate-600'} flex items-center justify-center text-2xl font-bold`}>
                     {agent.icon}
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="text-lg font-extrabold text-slate-900">{agent.price}</span>
-                    {agent.status === 'live' ? (
+                    {agent.gumroad ? (
                       <span className="bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">● Live</span>
                     ) : (
                       <span className="bg-slate-100 text-slate-500 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Coming Soon</span>
@@ -185,26 +150,23 @@ export default function Home() {
                 <h3 className="text-xl font-bold mb-2">{agent.name}</h3>
                 <p className="text-slate-500 text-sm mb-5 leading-relaxed">{agent.tagline}</p>
                 <ul className="space-y-2 mb-6">
-                  {agent.features.map(f => (
+                  {agent.cardFeatures.map(f => (
                     <li key={f} className="text-sm text-slate-600 flex items-start gap-2">
                       <span className="text-purple-500 mt-0.5 flex-shrink-0">✓</span>
                       {f}
                     </li>
                   ))}
                 </ul>
-                {agent.status === 'live' ? (
-                  <a
-                    href={GUMROAD_URL}
-                    data-gumroad-overlay-checkout="true"
-                    className="inline-flex items-center gap-2 bg-purple-700 hover:bg-purple-800 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors"
-                  >
-                    Buy Now — $5 →
-                  </a>
-                ) : (
-                  <a href="#waitlist" className="inline-flex items-center gap-2 border border-slate-300 hover:border-purple-400 hover:text-purple-700 text-slate-600 text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors">
-                    Notify me when live →
-                  </a>
-                )}
+                <div className="flex flex-wrap gap-3">
+                  {agent.gumroad ? (
+                    <BuyButton agent={agent} label={`Buy Now — ${agent.price} →`} className="inline-flex items-center gap-2 bg-purple-700 hover:bg-purple-800 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors" />
+                  ) : (
+                    <a href="#waitlist" className="inline-flex items-center gap-2 border border-slate-300 hover:border-purple-400 hover:text-purple-700 text-slate-600 text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors">
+                      Notify me when live →
+                    </a>
+                  )}
+                  <a href={`/agents/${agent.slug}/`} className="inline-flex items-center text-sm font-semibold px-3 py-2.5 text-purple-700 hover:underline">Details</a>
+                </div>
               </div>
             ))}
           </div>
@@ -215,27 +177,27 @@ export default function Home() {
       <section id="how-it-works" className="bg-slate-50 py-24 px-6">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="text-3xl md:text-4xl font-extrabold mb-4">Up and running in under 5 minutes</h2>
-            <p className="text-slate-500 text-lg">No developer needed. No complex setup.</p>
+            <h2 className="text-3xl md:text-4xl font-extrabold mb-4">Set up in about 15 minutes</h2>
+            <p className="text-slate-500 text-lg">No coding. Every download includes a step-by-step guide and a setup checker.</p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
                 step: '01',
-                title: 'Install the widget',
-                desc: 'Add the Agentify agent to your Gainsight Community page via the drag-and-drop page builder. No code required.',
-                icon: '🧩',
+                title: 'Download and try the demo',
+                desc: 'Install Node.js (free), unzip the download and double-click the demo file to try everything with sample data.',
+                icon: '📦',
               },
               {
                 step: '02',
-                title: 'Connect your community',
-                desc: 'Paste your inSided API credentials into the widget settings. One-time setup takes under a minute.',
+                title: 'Add your keys',
+                desc: 'Put your community API details and Claude key in the settings file. The setup checker confirms everything works.',
                 icon: '🔗',
               },
               {
                 step: '03',
-                title: 'Start publishing with AI',
-                desc: 'Your team writes, translates, and publishes articles in 8 languages — all from inside the community.',
+                title: 'Publish with AI',
+                desc: 'Translate articles, turn release notes and tickets into posts, and report on your community, with you reviewing before anything goes live.',
                 icon: '🚀',
               },
             ].map((s, i) => (
@@ -261,7 +223,7 @@ export default function Home() {
           <div className="text-center mb-14">
             <h2 className="text-3xl md:text-4xl font-extrabold mb-4">$5 per agent. That&apos;s it.</h2>
             <p className="text-slate-500 text-lg max-w-2xl mx-auto">
-              No subscription. No seat fees. No surprise bill. Buy one agent, use it forever with unlimited publishes.
+              No subscription. No seat fees. No surprise bill. Buy the agents you need and use them as much as you like.
             </p>
           </div>
 
@@ -276,8 +238,8 @@ export default function Home() {
               {[
                 'Unlimited publishes',
                 '8-language translation',
-                'Lifetime access',
-                'Free updates',
+                'Yours to keep',
+                '12 months of updates',
               ].map(f => (
                 <div key={f} className="bg-white/5 border border-white/10 rounded-xl p-3 text-xs text-slate-300">
                   <span className="text-green-400 mr-1">✓</span>{f}
@@ -309,7 +271,7 @@ export default function Home() {
                 </thead>
                 <tbody>
                   {[
-                    { option: '✦ Agentify Agent', cost: '$5 one-time', time: '< 5 minutes', langs: '8', highlight: true },
+                    { option: '✦ Agentify Agent', cost: '$5 once + ~$0.30 AI', time: 'A few minutes', langs: '8', highlight: true },
                     { option: '🌐 Manual + Google Translate', cost: 'Free', time: '60–90 min / article', langs: '1 at a time', highlight: false },
                     { option: '✍️ Freelance translator', cost: '$50–200 / article', time: '2–5 days', langs: '1 at a time', highlight: false },
                   ].map(r => (
@@ -408,7 +370,7 @@ export default function Home() {
             <a href="#pricing" className="hover:text-purple-400 transition-colors">Pricing</a>
             <a href="#waitlist" className="hover:text-purple-400 transition-colors">Contact</a>
           </div>
-          <div className="text-slate-600 text-sm">© 2026 Agentify. Built for Gainsight Community.</div>
+          <div className="text-slate-600 text-sm">© 2026 Agentify. Not affiliated with Gainsight.</div>
         </div>
       </footer>
 

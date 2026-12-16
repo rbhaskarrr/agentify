@@ -1,18 +1,10 @@
 import { MetadataRoute } from 'next'
+import { AGENTS } from './agents-data'
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const base = 'https://agentify.pages.dev'
   return [
-    {
-      url: 'https://agentify.pages.dev',
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
-    {
-      url: 'https://agentify.pages.dev/agents/community-publisher',
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
+    { url: base, lastModified: new Date(), changeFrequency: 'weekly', priority: 1 },
+    ...AGENTS.map((a) => ({ url: `${base}/agents/${a.slug}/`, lastModified: new Date(), changeFrequency: 'weekly' as const, priority: 0.8 })),
   ]
 }

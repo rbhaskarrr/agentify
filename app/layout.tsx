@@ -7,7 +7,7 @@ const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
   title: 'Agentify — AI Agents for Gainsight Community Teams',
-  description: 'AI agents that write, translate into 8 languages, and publish content for your Gainsight Community. No code required. Deploy in 10 minutes.',
+  description: 'AI agents for Gainsight Community teams: translate and publish articles in 8 languages, turn release notes and support tickets into posts, and get weekly community reports. $5 each, no subscription.',
   keywords: 'Gainsight Community, inSided, community publishing, AI agent, article translation, community manager tools',
   openGraph: {
     title: 'Agentify — AI Agents for Gainsight Community Teams',
